@@ -1,0 +1,12 @@
+Pour l'installation :
+Il vous faut le package nodejs et npm sur la machine.
+
+Pour la configuration apache / nginx :
+  - client, document root : /client/dist
+  - admin, document root : /admin/dist
+  - api, la démarrer dans un screen. Pour start l'api 'node server.js'
+  - l'api doit être sur nomdedomaine.net/api    (pour nginx : proxy_pass et apache2 : ProxyPass , si je ne me trompe pas)
+
+Le client et l'admin sont configurer sur https://valhelsia.net/api par défaut si l'api ne se trouve pas à cette endroit il faudras changer le client et l'admin (fichier client/nuxt.config.js et admin/nuxt.config.js -> modifier la section : axios -> baseURL et mettre l'url de l'api !sans le / à la fin! et ensuite ce mettre dans le répertoire du client et réaliser la commande npm run build attention que le .htaccess seras supprimer du dossier /dist (si vous êtes sur apache, vous le retrouverez dans le zip du site)), Si vous faites le changement axios -> baseURL et ensuite npm run build il faut que quand vous installez le site au début faire aussi la commande npm install dans le dossier du client et admin
+
+Pour install l'api, il faut ce mettre dans la dossier de l'api et réaliser la commande npm install (au tout début) et ensuite vous pouvez faire ce que je vous ai dit précédemment ("la démarrer dans un screen. Pour start l'api 'node server.js'").
