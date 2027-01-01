@@ -1,10 +1,9 @@
 'use server';
 import { compile } from '@mdx-js/mdx';
 import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
-import { pageSchema } from 'fumadocs-core/source/schema';
 import { z } from 'zod';
 import { blogPageSchema } from '@/lib/blog';
-import { changelogPageSchema } from '@/lib/source';
+import { changelogPageSchema, docsPageSchema } from '@/lib/source';
 import {
   ConflictError,
   type EditorFile,
@@ -21,7 +20,7 @@ export type SaveResult =
   | { error: string };
 
 const schemas: Record<string, z.ZodType> = {
-  docs: pageSchema,
+  docs: docsPageSchema,
   blog: blogPageSchema,
   changelog: changelogPageSchema,
 };
