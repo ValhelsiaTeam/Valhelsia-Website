@@ -8,7 +8,7 @@ export const docsRoute = '/docs';
 export const docsImageRoute = '/og/docs';
 
 export const gitConfig = {
-  user: 'JimmyGhedinMiretek',
+  user: 'ValhelsiaTeam',
   repo: 'Valhelsia-Website',
   branch: 'main',
 };
