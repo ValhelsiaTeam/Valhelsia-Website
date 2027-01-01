@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 /**
- * Wide image above a page, in the `cover` row of the docs layout.
+ * Wide image above a page, from the sidebar to the end of the table of contents.
  *
  * @param position - the part to show, from 0 (top) to 100 (bottom)
  */
@@ -15,7 +15,7 @@ export function PageCover({ src, position }: { src: string; position: number }) 
           alt=""
           fill
           preload
-          sizes="(min-width: 768px) 85vw, 100vw"
+          sizes="(min-width: 1552px) 1284px, (min-width: 768px) 85vw, 100vw"
           className="object-cover"
           style={{ objectPosition: `50% ${position}%` }}
         />
