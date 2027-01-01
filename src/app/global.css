@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Valhelsia orange, darker on light backgrounds to stay readable */
+:root {
+  --color-fd-primary: hsl(28 92% 36%);
+  --color-fd-primary-foreground: hsl(0 0% 100%);
+  --color-fd-ring: hsl(28 92% 36%);
+}
+
+.dark {
+  --color-fd-primary: #fbaa3e;
+  --color-fd-primary-foreground: #1d1204;
+  --color-fd-ring: #fbaa3e;
+}
+
+/* item icons in the text of wiki pages */
+.prose img.inline-icon {
+  display: inline-block;
+  height: 1.5em;
+  width: auto;
+  margin: 0;
+  border-radius: 0;
+  vertical-align: middle;
+}
+
+/* images side by side */
+.prose .image-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.prose .image-row :is(figure, img) {
+  margin-block: 0;
+}
+
+/* match the editor to the site, over its own `:root` and `.dark` tokens */
+html:root {
+  --fde-background: var(--color-fd-background);
+  --fde-foreground: var(--color-fd-foreground);
+  --fde-border: var(--color-fd-border);
+  --fde-primary: var(--color-fd-primary);
+  --fde-primary-foreground: var(--color-fd-primary-foreground);
+  --fde-ring: var(--color-fd-ring);
+}

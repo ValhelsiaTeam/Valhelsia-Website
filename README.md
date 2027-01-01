@@ -1,0 +1,74 @@
+# Valhelsia Website
+
+The [Valhelsia](https://valhelsia.net) wiki, blog and changelog, built with
+[Fumadocs](https://fumadocs.dev) on Next.js.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Content
+
+| Folder              | Route        | Notes                                                               |
+| ------------------- | ------------ | ------------------------------------------------------------------- |
+| `content/docs`      | `/docs`      | Wiki pages. `meta.json` files set the order of the sidebar.         |
+| `content/blog`      | `/blog`      | Posts with `title`, `description`, `date`, `tags` and `authors`.    |
+| `content/changelog` | `/changelog` | Entries with `title` and `date`.                                    |
+| `public/wiki`       | `/wiki`      | Images of the wiki.                                                 |
+
+Blog authors are listed in `blogAuthors` in `src/lib/source.ts`.
+
+### Editor on the site
+
+Wiki pages, blog posts and changelog entries have an **Edit** button. It opens
+[Fumadocs Editor](https://editor.fumadocs.dev) at `/edit/...`:
+
+- With `npm run dev`, it saves to the files in `content/` and needs no sign in.
+- On the deployed site, editors sign in with GitHub. Only accounts with write access to the repository
+  can edit, and each save is a commit on `main` in their name.
+
+**Save** first shows what changed, with [Diffs](https://diffs.com). When someone else changed the page in
+the meantime, their changes are merged with yours, and you choose what to keep where both touched the
+same lines.
+
+It edits existing pages. Use Studio or your code editor to create, rename or delete them.
+
+To turn it on for the deployed site, [create a GitHub App](https://github.com/settings/apps/new):
+
+1. Set the callback URL to `https://<your domain>/api/editor/callback`.
+2. Give it the repository permission **Contents: Read and write**. For the feedback below, add
+   **Discussions: Read and write**. It needs no webhook.
+3. Install the app on this repository.
+4. Set its client ID and a client secret as `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`.
+
+### Studio
+
+```bash
+npm run editor
+```
+
+Opens [Fumadocs Studio](https://editor.fumadocs.dev/studio), the same editor with a file list, on
+`content/` at http://localhost:5180. New images are stored in `public/wiki`. Edits are saved to the
+files, so commit them to publish. It needs Node.js 24, which the script downloads by itself when
+needed. It has no login: use it on your computer, do not expose it.
+
+## Feedback
+
+Readers can rate a page, or select text to comment on it. By default the feedback is only written to
+the server logs. To receive it in GitHub Discussions:
+
+1. Enable Discussions on the repository and create a category named `Docs Feedback`.
+2. Create a GitHub App with read and write access to Discussions, or use the one of the editor, and
+   install it on the repository.
+3. Generate a private key, then set `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY`, see `.env.example`.
+
+The repository is set by `gitConfig` in `src/lib/shared.ts`.
+
+## Deployment
+
+Deploy it as a Next.js app, for example on Vercel. Feedback, search and the editor need a server, so a static
+export is not enough. The site URL is `siteUrl` in `src/lib/shared.ts`. URLs of the previous GitBook wiki redirect to
+`/docs`, see `next.config.mjs`.

@@ -1,0 +1,46 @@
+{
+  "name": "valhelsia-website",
+  "version": "0.0.90",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "types:check": "next typegen && tsc --noEmit",
+    "lint": "eslint",
+    "editor": "npx -y node@24 node_modules/@fumadocs-editor/studio/dist/cli.js"
+  },
+  "dependencies": {
+    "@floating-ui/react-dom": "^2.1.10",
+    "@fumadocs-editor/ui": "^0.8.1",
+    "@fumadocs/changelog": "^0.1.0",
+    "@mdx-js/mdx": "^3.2.0",
+    "@pierre/diffs": "1.7.3",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "fumadocs-core": "17.0.8",
+    "fumadocs-mdx": "16.1.7",
+    "fumadocs-ui": "17.0.8",
+    "lucide-react": "^1.97.0",
+    "next": "16.5.0",
+    "node-diff3": "^4.0.0",
+    "octokit": "^5.0.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fumadocs-editor/studio": "^0.3.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "16.5.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}

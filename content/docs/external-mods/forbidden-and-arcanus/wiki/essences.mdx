@@ -1,0 +1,93 @@
+---
+title: "Essences"
+description: "Learn about all four Essences in Forbidden & Arcanus — how to gather, store, transfer, and use Aureal, Ectoplasm, Blood, and Experience."
+---
+
+<Callout type="info">
+
+This page documents **26.4.1+** (F\&A 2.9.0+). For Minecraft 1.21.x, see the [1.21.x Essence Providers guide](/docs/external-mods/forbidden-and-arcanus/wiki/1.21.x/blocks/hephaestus-forge/essence-providers).
+
+</Callout>
+
+**Essences** are the four magical energies that power Forbidden & Arcanus: **Aureal**, **Ectoplasm**, **Blood**, and **Experience**.
+
+## Where Essences Are Used
+
+| System | Essences Used | Purpose |
+| --- | --- | --- |
+| [**Hephaestus Forge**](/docs/external-mods/forbidden-and-arcanus/wiki/blocks/hephaestus-forge) | Aureal, Ectoplasm, Blood, Experience | Powers crafting rituals and Tier 2–5 Forge upgrades |
+| [**Clibano**](/docs/external-mods/forbidden-and-arcanus/wiki/blocks/clibano) | Ectoplasm (`250` capacity) | Activates `1.5×` speed **Soul Fire** (`1` Ectoplasm per `150` ticks, or `195` with Crimson Stone) |
+| [**Essence Cauldron**](/docs/external-mods/forbidden-and-arcanus/wiki/blocks/essence-cauldron) | Aureal, Ectoplasm, Blood, Experience (`3,000` capacity) | Infuses dropped items into magical saplings and plants |
+| **Player Aureal Pool** | Aureal (`100` base max) | Personal energy spent by items such as [Quantum Catchers](/docs/external-mods/forbidden-and-arcanus/wiki/items/quantum-catchers) and Boss Catchers |
+
+## Storing & Transferring Essences [#storing-and-transferring-essences]
+
+### Utrem Jars
+
+Right-click a placed **Utrem Jar** with any essence-providing item to store up to **10,000** units of a single essence type inside it.
+
+* Filled **Aureal** jars emit light level `7`, and filled **Experience** jars emit light level `13`.
+* Breaking a filled Utrem Jar preserves its stored essence. You can carry it and insert it directly into any **Hephaestus Forge** or **Clibano** essence slot, or right-click a vanilla **Cauldron** to pour it in.
+
+<figure>
+
+![Filled Essence Utrem Jars](/wiki/essence-utrem-jars.webp)
+
+<figcaption>Utrem Jars filled with Aureal, Ectoplasm, Blood, and Experience.</figcaption>
+
+</figure>
+
+### Automated Transfer (Quantum Injector)
+
+A [**Quantum Injector**](/docs/external-mods/forbidden-and-arcanus/wiki/blocks/quantum-injector) placed within **4 blocks** of a [Hephaestus Forge](/docs/external-mods/forbidden-and-arcanus/wiki/blocks/hephaestus-forge) automatically pulls **5 essence every 5 ticks (20 essence/second)** from any filled **Essence Utrem Jars** within **8 blocks** into the Forge whenever a matching essence bar is not full.
+
+## Aureal
+
+* **Item Sources:** Insert **Aureal Bottles** or **Splash Aureal Bottles** into a Forge, Utrem Jar, or Cauldron.
+* **Passive Forge Generation:** Place an [**Arcane Crystal Obelisk**](/docs/external-mods/forbidden-and-arcanus/wiki/blocks/hephaestus-forge#arcane-crystal-obelisk) within **4 blocks** of a Hephaestus Forge to passively generate **1 Aureal every 5 seconds (100 ticks)**.
+* **Personal Player Aureal:** Every player has a personal Aureal pool (**100** base max) used by items like Quantum Catchers. Drinking an **Aureal Bottle** (`+35`) or throwing a **Splash Aureal Bottle** (`+30`) restores player Aureal, and holding an Aureal Bottle displays your Aureal meter on screen. Armor with the **Aureal Regeneration** attribute (such as Draco Arcanus and Tyr armor) passively regenerates player Aureal every **5 seconds**.
+
+| Item / Source | Amount |
+| --- | --- |
+| <img src="/wiki/aureal-bottle.png" alt="" className="inline-icon" /> Aureal Bottle | 35 |
+| <img src="/wiki/splash-aureal-bottle.png" alt="" className="inline-icon" /> Splash Aureal Bottle | 30 |
+| <img src="/wiki/arcane-crystal-obelisk.png" alt="" className="inline-icon" /> Arcane Crystal Obelisk | 1 / 5s (passive to Forge) |
+
+## Ectoplasm
+
+There are two main ways to gather Ectoplasm:
+
+1. **Soul Extractor on Soul Sand:** Hold right-click on **Soul Sand** (`35` ticks) with a **Soul Extractor** to convert it into **Soulless Sand** and store **21 Ectoplasm** inside the extractor (capacity **1,500 Ectoplasm**). Place the Soul Extractor into a Hephaestus Forge or Clibano Ectoplasm slot (or right-click an Utrem Jar or Cauldron) to transfer the stored Ectoplasm.
+2. **Lost Souls:** Occasionally spawn wandering through the Overworld, or can be spawned when killing mobs with the **Soul Looting** enchantment (**5% chance per level**). Killing Lost Souls drops Soul items in three variants: **Soul**, **Corrupt Soul**, and **Enchanted Soul**.
+
+| Item | Amount |
+| --- | --- |
+| <img src="/wiki/soul.png" alt="" className="inline-icon" /> Soul | 1 |
+| <img src="/wiki/corrupt-soul.png" alt="" className="inline-icon" /> Corrupt Soul | 1 |
+| <img src="/wiki/enchanted-soul.png" alt="" className="inline-icon" /> Enchanted Soul | 10 |
+| Ectoplasm Bottle | 21 |
+| <img src="/wiki/soul-extractor.png" alt="" className="inline-icon" /> Soul Extractor | Up to 1,500 stored (21 per Soul Sand) |
+
+## Blood
+
+Blood is gathered by damaging living entities:
+
+* **Near the Forge:** Any living entity damaged within **5 blocks** of a Hephaestus Forge adds **20 Blood per 1 damage dealt** (40 Blood per heart) directly to the Forge's Blood bar.
+* **Test Tube:** Hold a **Test Tube** in your **offhand** while melee-attacking mobs to collect **20 Blood per 1 damage dealt** (up to **3,000 Blood** per Blood Test Tube). Insert the filled Blood Test Tube into the Forge's Blood slot (or pour it into an Utrem Jar or Cauldron).
+
+| Item / Source | Amount |
+| --- | --- |
+| Entity damage within 5 blocks of the Forge | 20 per 1 damage (40 / heart) |
+| <img src="/wiki/test-tube.png" alt="" className="inline-icon" /> Blood Test Tube (offhand melee damage) | Up to 3,000 stored (20 per 1 damage) |
+
+## Experience
+
+Experience must be supplied in item form:
+
+* **Black Hole → Condensed Experience:** Drop experience orbs (or XP items) into a [Black Hole](/docs/external-mods/forbidden-and-arcanus/wiki/blocks#black-hole). For every **91 Experience** absorbed, the Black Hole ejects **1 Condensed Experience**.
+* **Bottle o' Enchanting:** Can also be inserted directly into an Experience slot, Utrem Jar, or Cauldron.
+
+| Item | Amount |
+| --- | --- |
+| Condensed Experience | 91 |
+| <img src="/wiki/experience-bottle.png" alt="" className="inline-icon" /> Bottle o' Enchanting (Experience Bottle) | 15 |
