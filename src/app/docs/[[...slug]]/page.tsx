@@ -26,34 +26,32 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const markdownUrl = `${page.url}.md`;
 
   return (
-    <>
+    <DocsPage toc={toc} full={page.data.full}>
       {page.data.cover && (
         <PageCover src={page.data.cover} position={page.data.coverPosition} />
       )}
-      <DocsPage toc={toc} full={page.data.full}>
-        <DocsTitle>{page.data.title}</DocsTitle>
-        <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-        <div className="flex flex-row gap-2 items-center border-b pb-6">
-          <MarkdownCopyButton markdownUrl={markdownUrl} />
-          <ViewOptionsPopover
-            markdownUrl={markdownUrl}
-            githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
+      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+      <div className="flex flex-row gap-2 items-center border-b pb-6">
+        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <ViewOptionsPopover
+          markdownUrl={markdownUrl}
+          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
+        />
+        <EditLink file={`docs/${page.path}`} />
+      </div>
+      <DocsBody>
+        <FeedbackText onSendAction={onBlockFeedbackAction}>
+          <MDX
+            components={getMDXComponents({
+              // this allows you to link to other pages with relative file paths
+              a: createRelativeLink(source, page),
+            })}
           />
-          <EditLink file={`docs/${page.path}`} />
-        </div>
-        <DocsBody>
-          <FeedbackText onSendAction={onBlockFeedbackAction}>
-            <MDX
-              components={getMDXComponents({
-                // this allows you to link to other pages with relative file paths
-                a: createRelativeLink(source, page),
-              })}
-            />
-          </FeedbackText>
-        </DocsBody>
-        <Feedback onSendAction={onPageFeedbackAction} />
-      </DocsPage>
-    </>
+        </FeedbackText>
+      </DocsBody>
+      <Feedback onSendAction={onPageFeedbackAction} />
+    </DocsPage>
   );
 }
 
