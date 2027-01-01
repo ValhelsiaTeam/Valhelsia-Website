@@ -5,10 +5,17 @@ import { z } from 'zod';
 import { type BlogAuthor, blogPageSchema } from './blog';
 import { docsRoute } from './shared';
 
+export const docsPageSchema = pageSchema.extend({
+  /** wide image above the page, a path in `public` */
+  cover: z.string().startsWith('/').optional(),
+  /** the part of the cover to show, from 0 (top) to 100 (bottom) */
+  coverPosition: z.number().min(0).max(100).default(50),
+});
+
 const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    schema: pageSchema,
+    schema: docsPageSchema,
   },
   meta: {
     schema: metaSchema,

@@ -21,6 +21,16 @@ Open http://localhost:3000.
 
 Blog authors are listed in `blogAuthors` in `src/lib/source.ts`.
 
+### Page covers
+
+To show a wide image above a wiki page, set its `cover` at the top of the file. `coverPosition` picks the
+part to show, from `0` (top) to `100` (bottom), `50` by default.
+
+```yaml
+cover: /wiki/temple-wide.webp
+coverPosition: 50
+```
+
 ### Editor on the site
 
 Wiki pages, blog posts and changelog entries have an **Edit** button. It opens
