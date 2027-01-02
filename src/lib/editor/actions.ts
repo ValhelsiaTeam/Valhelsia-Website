@@ -2,6 +2,7 @@
 import { compile } from '@mdx-js/mdx';
 import { frontmatter } from 'fumadocs-core/content/md/frontmatter';
 import { z } from 'zod';
+import { findIconProblem } from '@/components/icon';
 import { blogPageSchema } from '@/lib/blog';
 import { changelogPageSchema, docsPageSchema } from '@/lib/source';
 import {
@@ -79,6 +80,7 @@ async function validate(content: string, schema: z.ZodType): Promise<string | un
     const result = schema.safeParse(data);
     if (!result.success) return `Invalid frontmatter: ${z.prettifyError(result.error)}`;
     await compile(body);
+    return findIconProblem(body, (data as { icon?: unknown }).icon);
   } catch (error) {
     return `The page has a syntax error: ${error instanceof Error ? error.message : error}`;
   }

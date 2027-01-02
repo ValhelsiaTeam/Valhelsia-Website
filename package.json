@@ -15,6 +15,7 @@
     "@fumadocs-editor/ui": "^0.8.1",
     "@fumadocs/changelog": "^0.1.0",
     "@mdx-js/mdx": "^3.2.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@pierre/diffs": "1.7.3",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
