@@ -3,6 +3,7 @@ import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import dynamic from 'next/dynamic';
 import { Component, type ReactNode, useEffect, useRef, useState } from 'react';
 import type { MergeRegion } from '@/lib/editor/merge';
+import type { EditorMode } from '@/lib/editor/storage';
 
 const Diff = dynamic(() => import('./diff'), {
   ssr: false,
@@ -86,11 +87,29 @@ function Modal({
   );
 }
 
+const saveTexts: Record<EditorMode, { effect: string; action: string; pending: string }> = {
+  local: {
+    effect: 'Saving writes them to the file.',
+    action: 'Save changes',
+    pending: 'Saving…',
+  },
+  publish: {
+    effect: 'They will be on the site a few minutes after you publish.',
+    action: 'Publish changes',
+    pending: 'Publishing…',
+  },
+  propose: {
+    effect: 'The team reviews them in a public pull request, with your GitHub name.',
+    action: 'Propose changes',
+    pending: 'Sending…',
+  },
+};
+
 export function ReviewDialog({
   before,
   after,
   merged,
-  commits,
+  mode,
   error,
   isSaving,
   onSave,
@@ -100,16 +119,13 @@ export function ReviewDialog({
   after: string;
   /** whether changes of someone else were merged in */
   merged?: boolean;
-  /** whether saving makes a commit */
-  commits: boolean;
+  mode: EditorMode;
   error?: string;
   isSaving: boolean;
   onSave: () => void;
   onClose: () => void;
 }) {
-  const effect = commits
-    ? 'Saving publishes them: it commits to the main branch.'
-    : 'Saving writes them to the file.';
+  const { effect, action, pending } = saveTexts[mode];
 
   return (
     <Modal
@@ -141,7 +157,7 @@ export function ReviewDialog({
             onClick={onSave}
             className={buttonVariants({ variant: 'primary' })}
           >
-            {isSaving ? 'Saving…' : 'Save changes'}
+            {isSaving ? pending : action}
           </button>
         </>
       }

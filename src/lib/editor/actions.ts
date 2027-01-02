@@ -11,10 +11,13 @@ import {
   getAccess,
   getEditablePage,
   getVersion,
+  maxProposals,
+  ProposalLimitError,
+  type WriteResult,
 } from './storage';
 
 export type SaveResult =
-  | { version: string; committed: boolean }
+  | ({ version: string } & WriteResult)
   /** someone else changed the page, `conflict` is their version */
   | { conflict: EditorFile }
   | { error: string };
@@ -57,10 +60,14 @@ export async function savePage(
   if (problem) return { error: problem };
 
   try {
-    await access.storage.write(page.file, content, version, images);
-    return { version: getVersion(content), committed: access.user !== undefined };
+    const result = await access.storage.write(page.file, content, version, images);
+    return { ...result, version: getVersion(content) };
   } catch (error) {
     if (error instanceof ConflictError) return { conflict: error.current };
+    if (error instanceof ProposalLimitError)
+      return {
+        error: `You already have ${maxProposals} pages waiting for review. Wait until one is reviewed.`,
+      };
     console.error(error);
     return { error: 'Could not save the page. Try again.' };
   }

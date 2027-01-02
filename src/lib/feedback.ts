@@ -1,4 +1,3 @@
-import { App, type Octokit } from 'octokit';
 import {
   type ActionResponse,
   type BlockFeedback,
@@ -6,6 +5,7 @@ import {
   type PageFeedback,
   pageFeedback,
 } from '@/components/feedback/schema';
+import { getAppOctokit } from './github-app';
 import { gitConfig } from './shared';
 
 const owner = gitConfig.user;
@@ -34,34 +34,9 @@ export async function onBlockFeedbackAction(input: BlockFeedback): Promise<Actio
   );
 }
 
-let octokitPromise: Promise<Octokit> | undefined;
-
-/** Undefined when the GitHub App is not configured. */
-function getOctokit(): Promise<Octokit> | undefined {
-  const appId = process.env.GITHUB_APP_ID;
-  // hosting dashboards often store the line breaks of the key as `\n`
-  const privateKey = process.env.GITHUB_APP_PRIVATE_KEY?.replaceAll('\\n', '\n');
-  if (!appId || !privateKey) return;
-
-  octokitPromise ??= (async () => {
-    const app = new App({ appId, privateKey });
-    const { data } = await app.octokit.request('GET /repos/{owner}/{repo}/installation', {
-      owner,
-      repo,
-    });
-    return app.getInstallationOctokit(data.id);
-  })().catch((error) => {
-    // let the next feedback retry
-    octokitPromise = undefined;
-    throw error;
-  });
-
-  return octokitPromise;
-}
-
 /** Add the feedback to the GitHub discussion of its page, or log it without a GitHub App. */
 async function send(page: string, body: string): Promise<ActionResponse> {
-  const octokit = await getOctokit();
+  const octokit = await getAppOctokit();
   if (!octokit) {
     console.log(`[feedback] ${page}\n${body}`);
     return {};
