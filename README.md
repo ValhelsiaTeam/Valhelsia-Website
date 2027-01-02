@@ -31,6 +31,22 @@ cover: /wiki/temple-wide.webp
 coverPosition: 50
 ```
 
+### Icons
+
+Pages can use the icons of [Phosphor](https://phosphoricons.com), by their name on that site:
+
+```mdx
+<Icon name="sword" />
+<Icon name="heart" weight="fill" color="#e5484d" />
+<Card title="Servers" icon={<Icon name="hard-drives" />} href="/docs" />
+```
+
+`weight` is `thin`, `light`, `regular` (the default), `bold`, `fill` or `duotone`. Add a `label` when the
+icon stands alone, for screen readers.
+
+For an icon in the sidebar, set `icon: sword` at the top of a page, or `"icon": "sword"` in the `meta.json`
+of a folder. An unknown name shows no icon, and the editor on the site refuses to save it.
+
 ### Editor on the site
 
 Wiki pages, blog posts and changelog entries have an **Edit** button. It opens

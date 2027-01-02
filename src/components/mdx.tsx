@@ -1,6 +1,7 @@
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
+import { Icon } from './icon';
 import { YouTube } from './youtube';
 
 export function getMDXComponents(components?: MDXComponents) {
@@ -8,6 +9,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     Accordion,
     Accordions,
+    Icon,
     YouTube,
     ...components,
   } satisfies MDXComponents;
