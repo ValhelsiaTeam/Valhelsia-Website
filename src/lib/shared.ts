@@ -10,7 +10,10 @@ export const docsImageRoute = '/og/docs';
 export const gitConfig = {
   user: 'ValhelsiaTeam',
   repo: 'Valhelsia-Website',
+  /** where the next version is prepared, and where changes are proposed */
   branch: 'main',
+  /** what the site is deployed from */
+  liveBranch: 'live',
 };
 
 const getImageUrl = createGetUrl(docsImageRoute);

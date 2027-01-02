@@ -37,8 +37,13 @@ Wiki pages, blog posts and changelog entries have an **Edit** button. It opens
 [Fumadocs Editor](https://editor.fumadocs.dev) at `/edit/...`:
 
 - With `npm run dev`, it saves to the files in `content/` and needs no sign in.
-- On the deployed site, editors sign in with GitHub. Only accounts with write access to the repository
-  can edit, and each save is a commit on `main` in their name.
+- On the deployed site, editors sign in with GitHub:
+  - Accounts with write access to the repository publish: each save is a commit on `live` in their name.
+    `live` is then merged into `main`, so both keep the same pages. When that merge has conflicts, the
+    editor says so, and the merge is left to do on GitHub.
+  - Everyone else proposes: each save opens a pull request to `main`, or adds to the one they have open
+    for the page. A person can have 5 open at once. Pages can contain code that runs on the server, so
+    read all the changes before merging. Merge `main` into `live` to publish them.
 
 **Save** first shows what changed, with [Diffs](https://diffs.com). When someone else changed the page in
 the meantime, their changes are merged with yours, and you choose what to keep where both touched the
@@ -50,9 +55,15 @@ To turn it on for the deployed site, [create a GitHub App](https://github.com/se
 
 1. Set the callback URL to `https://<your domain>/api/editor/callback`.
 2. Give it the repository permission **Contents: Read and write**. For the feedback below, add
-   **Discussions: Read and write**. It needs no webhook.
-3. Install the app on this repository.
+   **Discussions: Read and write**. For pull requests from people without write access, add
+   **Pull requests: Read and write**. It needs no webhook.
+3. Install the app on this repository. For pull requests, also make it public in its **Advanced**
+   settings: only members of the organization can sign in to a private app.
 4. Set its client ID and a client secret as `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`.
+5. For pull requests, generate a private key, then set `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY`.
+   Without them, only accounts with write access can edit.
+
+The branches are set by `gitConfig` in `src/lib/shared.ts`.
 
 ### Studio
 

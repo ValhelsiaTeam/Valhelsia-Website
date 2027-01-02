@@ -20,13 +20,15 @@ export default async function Page(props: PageProps<'/edit/[...path]'>) {
   if (access.type !== 'granted')
     return <NoAccess access={access} path={`/edit/${segments.join('/')}`} url={page.url} />;
 
-  const { content, version } = await access.storage.read(page.file);
+  const { content, version, proposalUrl } = await access.storage.read(page.file);
   return (
     <PageEditor
       segments={segments}
       content={content}
       version={version}
       url={page.url}
+      mode={access.mode}
+      proposalUrl={proposalUrl}
       user={access.user}
     />
   );
@@ -47,7 +49,7 @@ function NoAccess({
 
   if (access.type === 'login') {
     title = 'Sign in to edit';
-    description = 'Use a GitHub account with write access to the repository of this site.';
+    description = 'The team publishes changes directly. Changes from everyone else are reviewed first, in a pull request.';
     action = (
       // a plain link: signing in leaves the site
       <a

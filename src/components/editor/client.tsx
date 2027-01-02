@@ -6,6 +6,7 @@ import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 import { useEffect, useEffectEvent, useRef, useState, useTransition } from 'react';
 import { type SaveResult, savePage } from '@/lib/editor/actions';
 import { type MergeRegion, mergeChanges } from '@/lib/editor/merge';
+import type { EditorMode } from '@/lib/editor/storage';
 import { MergeDialog, ReviewDialog } from './review';
 
 export interface PageEditorProps {
@@ -14,6 +15,9 @@ export interface PageEditorProps {
   version: string;
   /** URL of the published page */
   url: string;
+  mode: EditorMode;
+  /** the open pull request with earlier changes of the user */
+  proposalUrl?: string;
   /** GitHub login, undefined when editing local files */
   user?: string;
 }
@@ -37,13 +41,36 @@ type Dialog =
   | { type: 'review'; before: string; after: string; merged?: boolean }
   | { type: 'merge'; regions: MergeRegion[]; theirs: SavedPage };
 
-export function PageEditor({ segments, content, version, url, user }: PageEditorProps) {
+const saveLabels: Record<EditorMode, string> = {
+  local: 'Save',
+  publish: 'Publish',
+  propose: 'Propose',
+};
+
+export function PageEditor({
+  segments,
+  content,
+  version,
+  url,
+  mode,
+  proposalUrl,
+  user,
+}: PageEditorProps) {
   const editorRef = useRef<MdxEditorRef>(null);
   const savedRef = useRef({ content, version });
   /** the text of the MDX tab, while it is open */
   const draftRef = useRef<string>(undefined);
   const [dirty, setDirty] = useState(false);
-  const [message, setMessage] = useState<{ text: string; error?: boolean }>();
+  const [message, setMessage] = useState<{
+    text: string;
+    error?: boolean;
+    /** a pull request to link to */
+    link?: string;
+  } | undefined>(
+    proposalUrl
+      ? { text: 'You are editing the version you proposed, it is waiting for review.', link: proposalUrl }
+      : undefined,
+  );
   const [isSaving, startSaving] = useTransition();
   const [dialog, setDialog] = useState<Dialog>();
   const { media, images } = useState(createImageStore)[0];
@@ -131,9 +158,15 @@ export function PageEditor({ segments, content, version, url, user }: PageEditor
       for (const src of sent) images.get(src)!.saved = true;
       setDirty(false);
       setDialog(undefined);
-      setMessage({
-        text: result.committed ? 'Saved to GitHub. The site updates once deployed.' : 'Saved',
-      });
+      if (mode === 'local') setMessage({ text: 'Saved' });
+      else if (mode === 'propose')
+        setMessage({ text: 'Thank you! Your changes are waiting for review.', link: result.proposalUrl });
+      else
+        setMessage({
+          text: result.notMerged
+            ? 'Published, the site updates in a few minutes. Merge the live branch into main on GitHub: it could not be done automatically.'
+            : 'Published, the site updates in a few minutes.',
+        });
     });
   }
 
@@ -195,7 +228,7 @@ export function PageEditor({ segments, content, version, url, user }: PageEditor
                 onClick={review}
                 className={buttonVariants({ variant: 'primary', size: 'sm' })}
               >
-                Save
+                {saveLabels[mode]}
               </button>
             </>
           ),
@@ -207,6 +240,11 @@ export function PageEditor({ segments, content, version, url, user }: PageEditor
             className={`pointer-events-auto mx-auto w-fit max-w-xl rounded-lg border bg-fd-popover px-4 py-2 text-sm whitespace-pre-wrap shadow-lg ${message.error ? 'text-fd-error' : 'text-fd-popover-foreground'}`}
           >
             {message.text}
+            {message.link && (
+              <a href={message.link} target="_blank" rel="noreferrer" className="ms-2 whitespace-nowrap underline">
+                View pull request
+              </a>
+            )}
           </p>
         )}
       </div>
@@ -215,7 +253,7 @@ export function PageEditor({ segments, content, version, url, user }: PageEditor
           before={dialog.before}
           after={dialog.after}
           merged={dialog.merged}
-          commits={user !== undefined}
+          mode={mode}
           error={message?.error ? message.text : undefined}
           isSaving={isSaving}
           onSave={() => save(dialog.after)}
